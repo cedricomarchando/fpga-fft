@@ -3,7 +3,7 @@ from math import *
 import sys
 
 if len(sys.argv) < 3:
-	print 'usage: %s SIZE WIDTH0 [WIDTH1...]' % sys.argv[0]
+	print('usage: %s SIZE WIDTH0 [WIDTH1...]' % sys.argv[0])
 	exit(1)
 
 N = int(sys.argv[1]);
@@ -28,7 +28,7 @@ def printROM(twBits, inverse=False):
 		twBits += 1
 
 	fmt = '{0:0' + str(twBits) + 'b}'
-	for i in xrange(N):
+	for i in range(N):
 		x = float(i)/N * (2*pi)
 		re1 = int(round(cos(x)*scale));
 		im1 = int(round(sin(x)*scale));
@@ -38,11 +38,11 @@ def printROM(twBits, inverse=False):
 		if re1<0: re1 += (2**twBits)
 		if im1<0: im1 += (2**twBits)
 		
-		if i != 0: print ',',
-		if i%6 == 0: print;
-		print '"' + fmt.format(im1) + fmt.format(re1) + '"', 
+		if i != 0: print(',', end=' ')
+		if i%6 == 0: print();
+		print('"' + fmt.format(im1) + fmt.format(re1) + '"', end=' ')
 
-print '''
+print('''
 library ieee;
 library work;
 use ieee.numeric_std.all;
@@ -78,21 +78,21 @@ g2: if not inverse generate
 	end generate;
 	data1 <= data0 when rising_edge(clk);
 	twData <= complex_unpack(data1);
-'''.format(depthOrder, name, romWidth)
+'''.format(depthOrder, name, romWidth))
 
 for twBits in widths:
-	print '''
+	print('''
 g{twBits:d}:
 	if twBits = {twBits:d} generate
-		romInverse <= ('''.format(**locals()), 
+		romInverse <= ('''.format(**locals()), end=' ')
 	printROM(twBits, True)
-	print ''');
-		rom <= (''',
+	print(''');
+		rom <= (''', end=' ')
 	printROM(twBits, False)
-	print ''');
-	end generate;'''
+	print(''');
+	end generate;''')
 
 
-print '''
+print('''
 end a;
-'''
+''')
