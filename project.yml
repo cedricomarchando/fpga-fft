@@ -1,0 +1,89 @@
+toplevel: "test_fft256_wide_serial"
+name: fpga_fft256_wide
+files:
+  - name: "fft_types.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "sr.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "complex_ram.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "complex_ram_lut.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "complex_ram_delay.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "twiddle_addr_gen.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "twiddle_generator.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "transposer_addr_gen.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "transposer4.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "transposer.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "reorder_buffer.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "fft4_serial8_bf.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "fft4_serial8.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "xilinx/dsp48e1_multadd.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/twiddle/twiddle_generator_16.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/twiddle/twiddle_rom_256.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide_sub16.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide_sub16_2.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "tests/test_fft256_wide_serial.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+tool_options:
+  ghdl:
+    installation_path: ""
+    waveform: ""
+    analyze_options: ""
+    run_options: ""
