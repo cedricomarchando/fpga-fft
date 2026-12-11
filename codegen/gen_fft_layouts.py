@@ -116,7 +116,7 @@ fft64 = \
 	FFT4Step(64,
 		FFT4Step(16, 
 			fft4_scale_none,
-			fft4_large_scale_div_sqrt_n),
+			fft4_fast_scale_div_sqrt_n),
 		fft4_scale_div_n);
 
 
@@ -135,6 +135,8 @@ fft256 = \
 			fft4_scale_div_n,
 			fft4_scale_div_n));
 fft256.setMultiplier(largeMult)
+
+fft256_wide = fft256
 
 
 fft1024 = \
@@ -196,7 +198,7 @@ fft1024_2 = \
 				fft4_scale_none,
 				fft4_scale_none),
 			FFT4Step(16, 
-				fft4_large_scale_div_sqrt_n,
+				fft4_fast_scale_div_sqrt_n,
 				fft4_scale_div_n)),
 		fft4_scale_div_n);
 fft1024_spdf = \
@@ -264,7 +266,7 @@ fft16k = \
 				fft4_scale_none),
 			FFT4Step(64, 
 				FFT4Step(16,
-					fft4_large_scale_div_sqrt_n,
+					fft4_fast_scale_div_sqrt_n,
 					fft4_scale_div_n),
 				fft4_scale_div_n)),
 		fft4_scale_div_n);
