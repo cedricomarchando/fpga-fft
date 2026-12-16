@@ -5,14 +5,13 @@ from math import sqrt
 import numpy
 
 
-TEST_BIN = 64
-SAMPLE_AMPLITUDE = 1024
+DC_AMPLITUDE = 1024
+NYQUIST_AMPLITUDE = 1024
 
 
 def build_input():
     sample = numpy.arange(256)
-    angle = 2 * numpy.pi * TEST_BIN * sample / 256
-    return numpy.rint(SAMPLE_AMPLITUDE * numpy.exp(-1j * angle))
+    return DC_AMPLITUDE + NYQUIST_AMPLITUDE * (-1) ** sample
 
 
 def verify(lines):
@@ -47,19 +46,27 @@ def verify(lines):
     rms_diff = sqrt(rms_diff / 256)
     strongest = sorted(magnitudes, reverse=True)[:8]
 
-    print(f"Time-domain bin: {TEST_BIN}")
+    expected_bins = {0, 128}
+    print("Time-domain components: DC (bin 0) and Nyquist (bin 128)")
     print("Strongest frequency bins:")
     for magnitude, index in strongest:
         print(f"{index}: magnitude={magnitude:.2f}")
     print(f"maxDiff = {max_diff:.2f}")
     print(f"rmsDiff = {rms_diff:.2f}")
 
-    peak_magnitude = abs(actual_spectrum[TEST_BIN])
-    one_peak = all(
-        index == TEST_BIN or abs(actual) < peak_magnitude / 100
+    peak_magnitude = min(
+        abs(actual_spectrum[index]) for index in expected_bins
+    )
+    only_expected_peaks = all(
+        index in expected_bins or abs(actual) < peak_magnitude / 100
         for index, actual in actual_spectrum.items()
     )
-    return 0 if strongest[0][1] == TEST_BIN and one_peak else 1
+    strongest_bins = {index for _, index in strongest[:2]}
+    return 0 if (
+        strongest_bins == expected_bins
+        and only_expected_peaks
+        and max_diff < 8
+    ) else 1
 
 
 if __name__ == "__main__":

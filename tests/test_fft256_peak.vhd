@@ -3,7 +3,6 @@ library work;
 use std.textio.all;
 use ieee.numeric_std.all;
 use ieee.std_logic_1164.all;
-use ieee.math_real.all;
 use work.fft_types.all;
 use work.fft256_wide;
 
@@ -18,8 +17,8 @@ architecture behaviour of test_fft256_peak is
 	signal phase: unsigned(7 downto 0);
 	signal dout: complex;
 	constant delay: integer := 359;
-	constant testBin: integer := 64;
-	constant sampleAmplitude: integer := 1024;
+	constant dcAmplitude: integer := 1024;
+	constant nyquistAmplitude: integer := 1024;
 begin
 	fft: entity fft256_wide generic map(dataBits=>32, twBits=>24)
 		port map(clk,din,phase,dout);
@@ -29,19 +28,19 @@ begin
 		variable ii, oi: unsigned(7 downto 0);
 		variable inputPerm: unsigned(7 downto 0);
 		variable outputPerm: unsigned(7 downto 0);
-		variable angle: real;
 
 		type arr_t is array(0 to 255) of complex;
 		variable arr: arr_t;
 	begin
 		for I in 0 to 255 loop
-			angle := MATH_2_PI * real(testBin) * real(I) / 256.0;
-			arr(I) := to_complex(
-				integer(cos(angle) * real(sampleAmplitude)),
-				integer(-sin(angle) * real(sampleAmplitude)));
+			if I mod 2 = 0 then
+				arr(I) := to_complex(dcAmplitude + nyquistAmplitude, 0);
+			else
+				arr(I) := to_complex(dcAmplitude - nyquistAmplitude, 0);
+			end if;
 		end loop;
 
-		write(output, "TIME_BIN " & integer'image(testBin) & LF);
+		write(output, "TIME_BINS 0 128" & LF);
 		for I in 0 to 255 loop
 			write(output, "TIME " & integer'image(I) & ": " &
 				integer'image(to_integer(arr(I).re)) & " " &

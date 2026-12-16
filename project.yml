@@ -1,4 +1,4 @@
-toplevel: "test_fft256_wide_serial"
+toplevel: "test_fft256_peak"
 name: fpga_fft256_wide
 files:
   - name: "fft_types.vhd"
