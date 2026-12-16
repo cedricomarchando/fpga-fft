@@ -84,6 +84,6 @@ files:
 tool_options:
   ghdl:
     installation_path: ""
-    waveform: ""
+    waveform: "ghw"
     analyze_options: ""
     run_options: ""
