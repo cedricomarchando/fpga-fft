@@ -1,2 +1,8 @@
 *.pyc
+__pycache__/
+build/
+*.cf
+*.ghw
+*.vcd
+*.vvp
 
