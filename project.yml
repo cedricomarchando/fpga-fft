@@ -81,6 +81,10 @@ files:
     file_type: "vhdlSource-2008"
     is_include_file: false
     logical_name: ""
+  - name: "tests/test_fft256_peak.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
 tool_options:
   ghdl:
     installation_path: ""
