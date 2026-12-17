@@ -77,6 +77,18 @@ files:
     file_type: "vhdlSource-2008"
     is_include_file: false
     logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide_ireorderer1.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide_oreorderer1.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
+  - name: "generated/fft256_wide/fft256_wide_wrapper1.vhd"
+    file_type: "vhdlSource-2008"
+    is_include_file: false
+    logical_name: ""
   - name: "tests/test_fft256_wide_serial.vhd"
     file_type: "vhdlSource-2008"
     is_include_file: false
