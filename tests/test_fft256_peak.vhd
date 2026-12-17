@@ -5,7 +5,7 @@ use ieee.numeric_std.all;
 use ieee.std_logic_1164.all;
 use ieee.math_real.all;
 use work.fft_types.all;
-use work.fft256_wide_wrapper1;
+use work.fft256_wide_wrapper_fft;
 
 entity test_fft256_peak is
 end test_fft256_peak;
@@ -26,7 +26,7 @@ architecture behaviour of test_fft256_peak is
 	constant sampleAmplitude: integer := 1024;
 	file output_file : text open write_mode is "test_fft256_peak.dat";
 begin
-	fft: entity fft256_wide_wrapper1 generic map(dataBits=>32, twBits=>24)
+	fft: entity fft256_wide_wrapper_fft generic map(dataBits=>32, twBits=>24)
 		port map(clk,din,phase,dout);
 
 	wave_din_re <= din.re;
