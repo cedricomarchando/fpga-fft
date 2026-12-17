@@ -24,6 +24,7 @@ architecture behaviour of test_fft256_peak is
 	constant delay: integer := 871;
 	constant testBin: integer := 64;
 	constant sampleAmplitude: integer := 1024;
+	file output_file : text open write_mode is "test_fft256_peak.dat";
 begin
 	fft: entity fft256_wide_wrapper1 generic map(dataBits=>32, twBits=>24)
 		port map(clk,din,phase,dout);
@@ -47,9 +48,9 @@ begin
 				integer(-sin(angle) * real(sampleAmplitude)));
 		end loop;
 
-		write(output, "TIME_BIN " & integer'image(testBin) & LF);
+		write(output_file, "TIME_BIN " & integer'image(testBin) & LF);
 		for I in 0 to 255 loop
-			write(output, "TIME " & integer'image(I) & ": " &
+			write(output_file, "TIME " & integer'image(I) & ": " &
 				integer'image(to_integer(arr(I).re)) & " " &
 				integer'image(to_integer(arr(I).im)) & LF);
 		end loop;
@@ -81,12 +82,13 @@ begin
 			end if;
 
 			if I >= delay and I-delay < 256 then
-				write(output, integer'image(I-delay) & ": ");
-				write(output, complex_str(dout) & LF);
+				write(output_file, integer'image(I-delay) & ": ");
+				write(output_file, complex_str(dout) & LF);
 			end if;
 			wait for 1 ns; clk <= '1'; wait for 1 ns; clk <= '0';
 		end loop;
 
+		file_close(output_file);
 		wait;
 	end process;
 end behaviour;

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import sys
 from math import sqrt
+from pathlib import Path
 
 import numpy
 
@@ -69,4 +70,10 @@ def verify(lines):
 
 
 if __name__ == "__main__":
-    sys.exit(verify(sys.stdin.readlines()))
+    default_output = Path(__file__).resolve().parents[1] / "data" / "test_fft256_peak.dat"
+    output_path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_output
+    if not output_path.is_file():
+        print(f"Output file not found: {output_path}", file=sys.stderr)
+        sys.exit(1)
+    with output_path.open() as output:
+        sys.exit(verify(output.readlines()))
