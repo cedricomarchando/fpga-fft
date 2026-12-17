@@ -70,7 +70,7 @@ def verify(lines):
 
 
 if __name__ == "__main__":
-    default_output = Path(__file__).resolve().parents[1] / "data" / "test_fft256_peak.dat"
+    default_output = Path(__file__).resolve().parents[1] / "tests" / "test_fft256_peak.dat"
     output_path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_output
     if not output_path.is_file():
         print(f"Output file not found: {output_path}", file=sys.stderr)
