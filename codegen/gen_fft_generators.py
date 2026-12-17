@@ -230,7 +230,7 @@ end ar;
 
 
 # generate a wrapper for fft that accepts and outputs data in natural order
-def genReordererWrapper(fft, rows, entityName, fftName):
+def genReordererWrapper(fft, rows, entityName, fftName, inverse=None):
 	colBits = myLog2(fft.N)
 	rowBits = myLog2(rows)
 	totalBits = colBits + rowBits
@@ -279,8 +279,11 @@ architecture ar of {1:s} is
 begin
 '''.format(*params)
 
-	#          0         1      2         3            4
-	params = [fftName, rows, colBits, reorderDelay, fft.delay()]
+	#          0         1      2         3            4           5
+	coreGeneric = "generic map(dataBits=>dataBits, twBits=>twBits)"
+	if inverse is not None:
+		coreGeneric = "generic map(dataBits=>dataBits, twBits=>twBits, inverse=>" + ("true" if inverse else "false") + ")"
+	params = [fftName, rows, colBits, reorderDelay, fft.delay(), coreGeneric]
 	
 	if skipInputReorder:
 		code += '''
@@ -295,7 +298,7 @@ begin
 	core_phase <= phase - {3:d} + 1 when rising_edge(clk);
 '''.format(*params)
 	code += '''
-	core: entity {0:s} generic map(dataBits=>dataBits, twBits=>twBits)
+	core: entity {0:s} {5:s}
 		port map(clk=>clk, phase=>core_phase({2:d}-1 downto 0), din=>core_din, dout=>core_dout);
 	
 	oreorderer_phase <= core_phase - {4:d} + 1 when rising_edge(clk);

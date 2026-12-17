@@ -73,6 +73,10 @@ if outpType == 'wrapper':
 	for rows in [1,2,4]:
 		name = instanceName + '_wrapper' + str(rows)
 		emitVHDL(name, genReordererWrapper(instance, rows, name, instanceName))
+	name = instanceName + '_wrapper_fft'
+	emitVHDL(name, genReordererWrapper(instance, 1, name, instanceName, inverse=False))
+	name = instanceName + '_wrapper_ifft'
+	emitVHDL(name, genReordererWrapper(instance, 1, name, instanceName, inverse=True))
 
 if outpType == 'large':
 	for rows in [2,4]:
