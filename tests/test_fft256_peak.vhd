@@ -41,6 +41,7 @@ begin
 		type arr_t is array(0 to 255) of complex;
 		variable arr: arr_t;
 	begin
+		-- negative complex exponential: exp(-j*2*pi*testBin*n/256)
 		for I in 0 to 255 loop
 			angle := MATH_2_PI * real(testBin) * real(I) / 256.0;
 			arr(I) := to_complex(
