@@ -30,6 +30,8 @@ def verify(lines):
             continue
         actual_spectrum[index] = real + 1j * imag
 
+    # The generated 256-point IFFT applies SCALE_DIV_N to both radix-4 FFTs in
+    # the 16-point second stage, so compare against NumPy after correcting 16.
     expected = numpy.fft.ifft(build_input()) * 16
     if set(actual_spectrum) != set(range(256)):
         print("Missing or unexpected frequency-bin output")
