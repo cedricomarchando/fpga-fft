@@ -5,7 +5,7 @@ use ieee.std_logic_1164.all;
 use work.fft_types.all;
 use work.fft256_wide_wrapper_fft;
 use work.fft256_wide_wrapper_ifft;
-use work.fifo;
+use work.fifo_bin;
 
 -- Streaming 256-bin frequency-domain circular shift:
 -- forward FFT -> reordered FIFO frame -> inverse FFT.
@@ -46,7 +46,7 @@ begin
 	fft_dout_re <= fft_dout.re;
 	fft_dout_im <= fft_dout.im;
 
-	fifo_inst: entity fifo
+	fifo_inst: entity fifo_bin
 		generic map(frameSize=>frameSize, memoryDepth=>512)
 		port map(
 			clk=>clk, rst=>rst, shift_bins=>shift_bins,
