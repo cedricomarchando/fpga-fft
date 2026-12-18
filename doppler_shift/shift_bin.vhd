@@ -28,9 +28,13 @@ architecture ar of shift_bin is
 	signal fft_phase: unsigned(7 downto 0);
 	signal ifft_phase: unsigned(7 downto 0);
 	signal fft_dout: complex;
+	signal fft_dout_re: signed(COMPLEXWIDTH-1 downto 0);
+	signal fft_dout_im: signed(COMPLEXWIDTH-1 downto 0);
 	signal fifo_din_valid: std_logic;
 	signal fft_valid_count: integer range 0 to fftDelay;
 	signal fifo_dout: complex;
+	signal fifo_dout_re: signed(COMPLEXWIDTH-1 downto 0);
+	signal fifo_dout_im: signed(COMPLEXWIDTH-1 downto 0);
 	signal fifo_dout_valid: std_logic;
 	signal ifft_dout: complex;
 	signal ifft_valid_pipe: std_logic_vector(fftDelay downto 0);
@@ -39,12 +43,18 @@ begin
 		generic map(dataBits=>dataBits, twBits=>twBits)
 		port map(clk=>clk, din=>din, phase=>fft_phase, dout=>fft_dout);
 
+	fft_dout_re <= fft_dout.re;
+	fft_dout_im <= fft_dout.im;
+
 	fifo_inst: entity fifo
 		generic map(frameSize=>frameSize, memoryDepth=>512)
 		port map(
 			clk=>clk, rst=>rst, shift_bins=>shift_bins,
 			din=>fft_dout, din_valid=>fifo_din_valid,
 			dout=>fifo_dout, dout_valid=>fifo_dout_valid);
+
+	fifo_dout_re <= fifo_dout.re;
+	fifo_dout_im <= fifo_dout.im;
 
 	ifft: entity fft256_wide_wrapper_ifft
 		generic map(dataBits=>dataBits, twBits=>twBits)

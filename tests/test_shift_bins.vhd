@@ -21,6 +21,10 @@ architecture behaviour of test_shift_bins is
 	signal din_valid: std_logic := '1';
 	signal dout: complex;
 	signal dout_valid: std_logic;
+	signal din_re: signed(COMPLEXWIDTH-1 downto 0);
+	signal din_im: signed(COMPLEXWIDTH-1 downto 0);
+	signal dout_re: signed(COMPLEXWIDTH-1 downto 0);
+	signal dout_im: signed(COMPLEXWIDTH-1 downto 0);
 	file output_file : text open write_mode is "test_shift_bins.dat";
 begin
 	dut: entity shift_bin
@@ -33,6 +37,11 @@ begin
 			din_valid=>din_valid,
 			dout=>dout,
 			dout_valid=>dout_valid);
+
+	din_re <= din.re;
+	din_im <= din.im;
+	dout_re <= dout.re;
+	dout_im <= dout.im;
 
 	process
 		type arr_t is array(0 to frameSize-1) of complex;
