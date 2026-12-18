@@ -12,7 +12,7 @@ SAMPLE_AMPLITUDE = 1024
 
 def build_input():
     sample = numpy.arange(256)
-    angle = -2 * numpy.pi * TEST_BIN * sample / 256
+    angle = 2 * numpy.pi * TEST_BIN * sample / 256
     return numpy.rint(SAMPLE_AMPLITUDE * numpy.exp(-1j * angle))
 
 
@@ -30,7 +30,7 @@ def verify(lines):
             continue
         actual_spectrum[index] = real + 1j * imag
 
-    expected = numpy.fft.fft(build_input()) * 16
+    expected = numpy.fft.fft(build_input()) / 16
     if set(actual_spectrum) != set(range(256)):
         print("Missing or unexpected frequency-bin output")
         return 1
@@ -44,6 +44,7 @@ def verify(lines):
         max_diff = max(max_diff, diff)
         rms_diff += diff ** 2
         magnitudes.append((abs(actual), index))
+        print(f"{index}: expected={expected[index]:.2f}, actual={actual:.2f}, diff={diff:.2f}")
 
     rms_diff = sqrt(rms_diff / 256)
     strongest = sorted(magnitudes, reverse=True)[:8]
