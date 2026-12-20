@@ -5,10 +5,10 @@ use ieee.std_logic_1164.all;
 use work.fft_types.all;
 use work.fft256_wide_wrapper_fft;
 use work.fft256_wide_wrapper_ifft;
-use work.fifo_bin;
+use work.ping_pong_bin;
 
 -- Streaming 256-bin frequency-domain circular shift:
--- forward FFT -> reordered FIFO frame -> inverse FFT.
+-- forward FFT -> reordered ping-pong frame -> inverse FFT.
 entity shift_bin is
 	generic(dataBits: integer := 32; twBits: integer := 24);
 	port(
@@ -30,12 +30,12 @@ architecture ar of shift_bin is
 	signal fft_dout: complex;
 	signal fft_dout_re: signed(COMPLEXWIDTH-1 downto 0);
 	signal fft_dout_im: signed(COMPLEXWIDTH-1 downto 0);
-	signal fifo_din_valid: std_logic;
+	signal ping_pong_din_valid: std_logic;
 	signal fft_valid_count: integer range 0 to fftDelay;
-	signal fifo_dout: complex;
-	signal fifo_dout_re: signed(COMPLEXWIDTH-1 downto 0);
-	signal fifo_dout_im: signed(COMPLEXWIDTH-1 downto 0);
-	signal fifo_dout_valid: std_logic;
+	signal ping_pong_dout: complex;
+	signal ping_pong_dout_re: signed(COMPLEXWIDTH-1 downto 0);
+	signal ping_pong_dout_im: signed(COMPLEXWIDTH-1 downto 0);
+	signal ping_pong_dout_valid: std_logic;
 	signal ifft_dout: complex;
 	signal ifft_valid_pipe: std_logic_vector(fftDelay downto 0);
 begin
@@ -46,19 +46,19 @@ begin
 	fft_dout_re <= fft_dout.re;
 	fft_dout_im <= fft_dout.im;
 
-	fifo_inst: entity fifo_bin
-		generic map(frameSize=>frameSize, memoryDepth=>512)
+	ping_pong_inst: entity ping_pong_bin
+		generic map(frameSize=>frameSize)
 		port map(
 			clk=>clk, rst=>rst, shift_bins=>shift_bins,
-			din=>fft_dout, din_valid=>fifo_din_valid,
-			dout=>fifo_dout, dout_valid=>fifo_dout_valid);
+			din=>fft_dout, din_valid=>ping_pong_din_valid,
+			dout=>ping_pong_dout, dout_valid=>ping_pong_dout_valid);
 
-	fifo_dout_re <= fifo_dout.re;
-	fifo_dout_im <= fifo_dout.im;
+	ping_pong_dout_re <= ping_pong_dout.re;
+	ping_pong_dout_im <= ping_pong_dout.im;
 
 	ifft: entity fft256_wide_wrapper_ifft
 		generic map(dataBits=>dataBits, twBits=>twBits)
-		port map(clk=>clk, din=>fifo_dout, phase=>ifft_phase, dout=>ifft_dout);
+		port map(clk=>clk, din=>ping_pong_dout, phase=>ifft_phase, dout=>ifft_dout);
 
 	dout <= ifft_dout;
 
@@ -83,7 +83,7 @@ begin
 					end if;
 				end if;
 
-				if fifo_dout_valid = '1' then
+				if ping_pong_dout_valid = '1' then
 					if ifft_phase = frameSize-1 then
 						ifft_phase <= (others=>'0');
 					else
@@ -92,11 +92,11 @@ begin
 				end if;
 
 				ifft_valid_pipe <= ifft_valid_pipe(fftDelay-1 downto 0)
-					& fifo_dout_valid;
+					& ping_pong_dout_valid;
 			end if;
 		end if;
 	end process;
 
-	fifo_din_valid <= din_valid when fft_valid_count = fftDelay else '0';
+	ping_pong_din_valid <= din_valid when fft_valid_count = fftDelay else '0';
 	dout_valid <= ifft_valid_pipe(fftDelay);
 end ar;
